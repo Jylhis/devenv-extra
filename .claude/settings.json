@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(nix fmt:*)",
+      "Bash(nix flake check:*)",
+      "Bash(nix build .#:*)",
+      "Bash(nix run .#check-commits:*)",
+      "Bash(devenv test:*)",
+      "Bash(gh api repos/cachix/devenv/:*)",
+      "Bash(tools/sync-upstream-agents.sh:*)",
+      "mcp__devenv__search_options",
+      "mcp__devenv__search_packages"
+    ]
+  },
+  "enabledMcpjsonServers": ["devenv"],
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in *.nix|*.go) nix fmt -- \"$f\" >/dev/null 2>&1 || true ;; esac"
+          }
+        ]
+      }
+    ]
+  }
+}
