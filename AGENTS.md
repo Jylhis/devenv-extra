@@ -48,3 +48,18 @@ nix run .#check-commits -- origin/main..HEAD
   cachix/devenv. `check-commits` enforces this and the subject format.
 - Commit subjects follow Conventional Commits (`feat(languages): add haxe`), with a short
   body saying why.
+- Upstream integration tests use `.test.sh` and an optional `.test-config.yml`
+  (`supported_systems`, `broken_systems`); add one when a feature is platform-specific.
+- Services (none yet): allocate ports with `processes.<n>.ports.<p>.allocate`, never hardcode
+  them; prefer unix sockets; keep state under `DEVENV_STATE` and sockets under `DEVENV_RUNTIME`.
+- Never edit generated options docs; `nix build .#options-doc` produces them.
+- Upstream docs carry a `VersionCompatibility` notice; add it when upstreaming, not here.
+
+## Skills and tools for agents
+
+- `.agents/skills/`: `create-language`, `create-integration`, `create-service` and
+  `upstream-module`. The first three extend upstream's skills of the same name;
+  `.claude/skills` links here.
+- `.mcp.json`: the hosted devenv MCP server (`search_options`, `search_packages`).
+- `tools/sync-upstream-agents.sh`: diffs upstream's agent instructions and skills against the
+  commit recorded in `.agents/skills/UPSTREAM`.
