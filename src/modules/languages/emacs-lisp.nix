@@ -14,6 +14,8 @@ in
       description = "The Emacs package to use.";
     };
 
+    packageLint.enable = lib.mkEnableOption "package-lint for Emacs Lisp package metadata";
+
     lsp = {
       enable = lib.mkEnableOption "Emacs Lisp Language Server" // { default = true; };
       # The server must run on the same Emacs as the shell's.
@@ -27,7 +29,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    packages = [ cfg.package pkgs.eask-cli ]
+    packages = [
+      (if cfg.packageLint.enable then
+        (pkgs.emacsPackagesFor cfg.package).withPackages (epkgs: [ epkgs.package-lint ])
+      else
+        cfg.package)
+      pkgs.eask-cli
+    ]
       ++ lib.optional cfg.lsp.enable cfg.lsp.package;
   };
 }
