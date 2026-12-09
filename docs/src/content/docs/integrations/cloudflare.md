@@ -27,6 +27,9 @@ npm dev-dependencies (miniflare, `@cloudflare/vite-plugin`, a project-pinned wra
 belong in the project's `package.json`. The standalone workerd version must match the
 dependency of the wrangler you use.
 
+`tunnel.quick` gives a random trycloudflare.com URL. For a named tunnel on your own
+hostname, use the [cloudflared service](../../services/cloudflared/).
+
 ## Options
 
 | Option | Default | Description |
