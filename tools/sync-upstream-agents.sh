@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage: tools/sync-upstream-agents.sh [--update] [REF]
-# Diffs cachix/devenv CLAUDE.md and .agents/skills/ between the sha recorded in
+# Diffs cachix/devenv AGENTS.md and .agents/skills/ between the sha recorded in
 # .agents/skills/UPSTREAM and REF (default: main). Exit 0 if unchanged, 1 if changed.
 # --update records the new sha in UPSTREAM after printing the diff.
 set -euo pipefail
@@ -31,7 +31,7 @@ trap 'rm -rf "$work"' EXIT
 list() {
   gh api "repos/$repo/git/trees/$1?recursive=1" \
     --jq '.tree[] | select(.type == "blob") | .path' |
-    grep -E '^(CLAUDE\.md|\.agents/skills/.+)$' | sort || true
+    grep -E '^(AGENTS\.md|\.agents/skills/.+)$' | sort || true
 }
 
 fetch() {
