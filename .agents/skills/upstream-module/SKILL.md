@@ -7,7 +7,7 @@ argument-hint: [module-name]
 # Upstream a devenv-extra Module
 
 This skill moves a finished module from this repository into a cachix/devenv checkout. Read `CONTRIBUTING.md`
-section "Files per module" and the upstream `CLAUDE.md` and `CONTRIBUTING` docs in the checkout first. Do not push or
+section "Files per module" and the upstream `AGENTS.md` and `CONTRIBUTING` docs in the checkout first. Do not push or
 open a PR unless the owner asks.
 
 ## Before you start
@@ -25,9 +25,13 @@ open a PR unless the owner asks.
 
 Copy these, at the same relative paths:
 
-- `src/modules/languages/<n>.nix` or `src/modules/integrations/<n>.nix`
+- `src/modules/<kind>/<n>.nix`, where `<kind>` is `languages`, `services` or `integrations`
 - `tests/<n>/devenv.nix` and `tests/<n>/devenv.yaml`
-- `docs/src/individual-docs/languages/<n>.md` or `docs/src/content/docs/integrations/<n>.md`
+- `docs/src/individual-docs/languages/<n>.md`, `docs/src/individual-docs/services/<n>.md` or
+  `docs/src/content/docs/integrations/<n>.md`
+
+Upstream generates `docs/src/content/docs/languages/<n>.md` and `docs/src/content/docs/services/<n>.md` from the
+individual-docs page and the options; do not copy or write those.
 
 Leave these behind, they are local only:
 
@@ -36,8 +40,11 @@ Leave these behind, they are local only:
 - `examples/<n>/`
 - `checks/`, `rules/`, `sgconfig.yml`, `tools/`
 
-Upstream discovers modules by path, so a language needs no registration. Check the upstream docs for anything that
-lists modules (a sidebar or index) and add the entry if one exists.
+Upstream discovers modules by path, but the docs site does not. A language or service needs a seed in
+`docs/src/data/technology-registry.ts`, in `languageSeeds` or `serviceSeeds`, kept in alphabetical order. Copy the
+shape of a neighbouring entry (`slug`, `label`, `icon` or `null`, optional `aliases`; services also set colours).
+The docs build checks every published language and service page against this registry, so add the
+entry in the same commit as the page. Integrations need no entry.
 
 ## Adjust on the way
 
@@ -48,8 +55,8 @@ lists modules (a sidebar or index) and add the entry if one exists.
   must say so. Upstream CI also runs on aarch64-darwin.
 - A change to an existing upstream module that alters behaviour or breaks something adds an entry to the `changelogs`
   option, as the upstream contributing guide describes (date, title, `when`, description). A new module needs none.
-  Upstream `CLAUDE.md` skips `CHANGELOG.md` for `src/modules/*` and `docs/*`.
-- Upstream `CLAUDE.md` (section Docs) asks for a `VersionCompatibility` notice on documentation that is new or
+  Upstream `AGENTS.md` skips `CHANGELOG.md` for `src/modules/*` and `docs/*`.
+- Upstream `AGENTS.md` (section Docs) asks for a `VersionCompatibility` notice on documentation that is new or
   changed. Docs pages there are MDX: import `VersionCompatibility` from `@cachix/site-kit/ui/VersionCompatibility.astro`
   and add `<VersionCompatibility version="X.Y.Z" />`, with the version taken from `Cargo.toml`. Use
   `kind="changed"` plus explanatory text for a change to existing behaviour. Check the page extension and an existing
@@ -72,5 +79,5 @@ example by committing with the hooks installed in `devenv shell`. Fix what they 
 
 ## Commit upstream
 
-Follow the upstream commit style from its `CLAUDE.md` and contributing guide, not this repository's. Keep one module
+Follow the upstream commit style from its `AGENTS.md` and contributing guide, not this repository's. Keep one module
 per commit. Report the commit and the test result. Do not push.
