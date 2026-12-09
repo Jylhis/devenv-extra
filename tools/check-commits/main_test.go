@@ -36,18 +36,20 @@ func TestCheckSubject(t *testing.T) {
 	}
 }
 
-var modules = map[string]bool{"haxe": true, "cloudflare": true}
+var modules = map[string]bool{"haxe": true, "cloudflare": true, "cloudflared": true}
 
 func TestClassifyPath(t *testing.T) {
 	tests := map[string]string{
 		"src/modules/languages/haxe.nix":                   "haxe",
 		"src/modules/languages/new.nix":                    "new",
 		"src/modules/integrations/cloudflare.nix":          "cloudflare",
+		"src/modules/services/cloudflared.nix":             "cloudflared",
 		"haxe/devenv.nix":                                  "haxe",
 		"tests/haxe/eval.nix":                              "haxe",
 		"examples/cloudflare/devenv.yaml":                  "cloudflare",
 		"docs/src/individual-docs/languages/haxe.md":       "haxe",
 		"docs/src/content/docs/integrations/cloudflare.md": "cloudflare",
+		"docs/src/individual-docs/services/cloudflared.md": "cloudflared",
 		"docs/src/index.md":                                "",
 		"checks/default.nix":                               "",
 		"tests/other/eval.nix":                             "",

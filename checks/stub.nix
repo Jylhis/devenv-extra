@@ -17,7 +17,25 @@
     };
     processes = lib.mkOption {
       type = lib.types.attrsOf (
-        lib.types.submodule { options.exec = lib.mkOption { type = lib.types.str; }; }
+        lib.types.submodule {
+          options.exec = lib.mkOption { type = lib.types.str; };
+          # Upstream allocates a free port at runtime; the stub just echoes the base port.
+          options.ports = lib.mkOption {
+            type = lib.types.attrsOf (
+              lib.types.submodule (
+                { config, ... }:
+                {
+                  options.allocate = lib.mkOption { type = lib.types.port; };
+                  options.value = lib.mkOption {
+                    type = lib.types.port;
+                    default = config.allocate;
+                  };
+                }
+              )
+            );
+            default = { };
+          };
+        }
       );
       default = { };
     };

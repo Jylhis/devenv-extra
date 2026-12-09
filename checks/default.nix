@@ -78,19 +78,20 @@ let
               inherit kind name;
               file = dir + "/${f}";
               optPath =
-                if kind == "languages" then
-                  [
-                    "languages"
-                    name
-                  ]
+                if kind == "integrations" then
+                  [ name ]
                 else
-                  [ name ];
+                  [
+                    kind
+                    name
+                  ];
             }
           ) files
         )
       )
       [
         "languages"
+        "services"
         "integrations"
       ];
 

@@ -10,13 +10,14 @@ let
   entries = d: lib.optionalAttrs (exists d) (builtins.readDir (root + "/${d}"));
 
   languagesDocs = "docs/src/individual-docs/languages";
+  servicesDocs = "docs/src/individual-docs/services";
   integrationsDocs = "docs/src/content/docs/integrations";
-  docPage =
-    m:
-    if m.kind == "languages" then
-      "${languagesDocs}/${m.name}.md"
-    else
-      "${integrationsDocs}/${m.name}.md";
+  docsDir = {
+    languages = languagesDocs;
+    services = servicesDocs;
+    integrations = integrationsDocs;
+  };
+  docPage = m: "${docsDir.${m.kind}}/${m.name}.md";
   # Upstream's marker, verbatim from cachix/devenv's language pages.
   marker = ''
     [comment]: # (Please add your documentation on top of this line)
@@ -42,7 +43,7 @@ let
     in
     map (p: "${m.name}: missing ${p}") (lib.filter (p: !exists p) (required m))
     ++ lib.optional (
-      m.kind == "languages" && exists page && !lib.hasSuffix marker (read page)
+      m.kind != "integrations" && exists page && !lib.hasSuffix marker (read page)
     ) "${m.name}: ${page} must end with the upstream marker lines"
     ++ lib.optional (
       exists test && !lib.hasInfix "enterTest" (read test)
@@ -65,4 +66,5 @@ lib.concatMap forModule modules
 ++ orphans "tests" (subdirs "tests") (namesOf null)
 ++ orphans "examples" (subdirs "examples") (namesOf null)
 ++ orphans languagesDocs (pages languagesDocs) (namesOf "languages")
+++ orphans servicesDocs (pages servicesDocs) (namesOf "services")
 ++ orphans integrationsDocs (pages integrationsDocs) (namesOf "integrations")

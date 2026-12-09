@@ -14,7 +14,7 @@ Upstream sources:
 | # | Rule | Source | Enforced by |
 |---|---|---|---|
 | 1 | A new feature ships with docs and a test | [contributing] | `layout` |
-| 2 | Language docs live at `docs/src/individual-docs/languages/<n>.md` and end with the marker lines below | [create-language] | `layout` |
+| 2 | Language and service docs live at `docs/src/individual-docs/{languages,services}/<n>.md` and end with the marker lines below | [create-language] | `layout` |
 | 3 | The base config (`enable = true` only) evaluates against plain nixpkgs | upstream has no nixpkgs-extra | `vanilla-<n>` |
 | 4 | nixpkgs-fmt for `src/modules/**`, nixfmt for all other Nix | [devenv.nix] | `format` |
 | 5 | Option style (see below) | [create-language] | `option-style`, `ast-grep`, `options-doc` |
@@ -26,7 +26,7 @@ Upstream sources:
 | 11 | Services: no hardcoded ports, state under `DEVENV_STATE`/`DEVENV_RUNTIME` | [create-service] | documented only |
 | 12 | Behaviour or breaking changes to an existing module add a `changelogs` entry | [contributing] | documented only |
 
-The language docs marker, verbatim:
+The language and service docs marker, verbatim:
 
 ```markdown
 [comment]: # (Please add your documentation on top of this line)
@@ -61,9 +61,9 @@ may still need nixpkgs-extra; their docs must say so.
 
 | File | Cherry-picks upstream |
 |---|---|
-| `src/modules/languages/<n>.nix` or `src/modules/integrations/<n>.nix` | yes |
+| `src/modules/{languages,services,integrations}/<n>.nix` | yes |
 | `tests/<n>/devenv.nix`, `tests/<n>/devenv.yaml` | yes |
-| `docs/src/individual-docs/languages/<n>.md` or `docs/src/content/docs/integrations/<n>.md` | yes |
+| `docs/src/individual-docs/{languages,services}/<n>.md` or `docs/src/content/docs/integrations/<n>.md` | yes |
 | `<n>/devenv.nix`, `<n>/devenv.yaml` (import dir) | no |
 | `tests/<n>/eval.nix` (pure eval test) | no |
 | `examples/<n>/` (consumer through the flake input) | no |

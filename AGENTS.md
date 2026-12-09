@@ -5,7 +5,7 @@ Reusable devenv modules, laid out like cachix/devenv so each can be upstreamed.
 
 ## Layout
 
-- `src/modules/languages/<name>.nix`, `src/modules/integrations/<name>.nix`: the modules.
+- `src/modules/{languages,services,integrations}/<name>.nix`: the modules.
 - `<name>/devenv.nix` + `<name>/devenv.yaml`: thin import dir (`imports` the module; the
   yaml declares nixpkgs-extra for local-path imports).
 - `tests/<name>/devenv.nix` + `devenv.yaml`: upstream-style smoke test (`enterTest`).
@@ -13,7 +13,8 @@ Reusable devenv modules, laid out like cachix/devenv so each can be upstreamed.
 - `checks/stub.nix`: minimal stand-ins for the devenv options modules set.
 - `checks/default.nix`: formatter and flake checks.
 - `examples/<name>/`: a consumer through the `devenv-extra` input.
-- `docs/src/individual-docs/languages/<name>.md`, `docs/src/content/docs/integrations/<name>.md`.
+- `docs/src/individual-docs/{languages,services}/<name>.md`,
+  `docs/src/content/docs/integrations/<name>.md`.
 - `rules/` + `sgconfig.yml`: ast-grep rules.
 
 ## Commands
@@ -42,15 +43,16 @@ nix run .#check-commits -- origin/main..HEAD
 - The base config (`enable = true` only) must evaluate against plain nixpkgs (`vanilla-<name>`
   check); optional features may need nixpkgs-extra if the docs say so.
 - Tests are pure eval against the stub (no builds); extend the stub only when needed.
-- Docs: language pages end with `[comment]: # (Please add your documentation on top of this
-  line)`, a blank line and `@AUTOGEN_OPTIONS@`, as upstream; keep docs in step with the options.
+- Docs: language and service pages end with
+  `[comment]: # (Please add your documentation on top of this line)`, a blank line and
+  `@AUTOGEN_OPTIONS@`, as upstream; keep docs in step with the options.
 - One module or feature per commit, touching only its own files, so it cherry-picks into
   cachix/devenv. `check-commits` enforces this and the subject format.
 - Commit subjects follow Conventional Commits (`feat(languages): add haxe`), with a short
   body saying why.
 - Upstream integration tests use `.test.sh` and an optional `.test-config.yml`
   (`supported_systems`, `broken_systems`); add one when a feature is platform-specific.
-- Services (none yet): allocate ports with `processes.<n>.ports.<p>.allocate`, never hardcode
+- Services: allocate ports with `processes.<n>.ports.<p>.allocate`, never hardcode
   them; prefer unix sockets; keep state under `DEVENV_STATE` and sockets under `DEVENV_RUNTIME`.
 - Never edit generated options docs; `nix build .#options-doc` produces them.
 - Upstream docs carry a `VersionCompatibility` notice; add it when upstreaming, not here.
