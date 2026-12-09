@@ -37,7 +37,7 @@ The language docs marker, verbatim:
 Option style:
 
 - `enable = lib.mkEnableOption "tools for <Name> development"` for languages;
-- package options use `lib.mkOption` with `defaultText`, never `mkPackageOption`;
+- package options use `lib.mkOption` with `defaultText`, or `lib.mkPackageOption`;
 - every option has a description;
 - `config = lib.mkIf cfg.enable { ... }`;
 - language servers: `lsp.enable = lib.mkEnableOption "<X> Language Server" // { default = true; }`

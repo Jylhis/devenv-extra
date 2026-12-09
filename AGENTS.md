@@ -33,7 +33,7 @@ nix run .#check-commits -- origin/main..HEAD
 - Format `src/modules/**/*.nix` with nixpkgs-fmt, all other Nix with nixfmt (`nix fmt`
   does both). Lines are at most 100 characters.
 - Follow devenv upstream option style: `lib.mkEnableOption`, package options via
-  `lib.mkOption` with `defaultText` (never `mkPackageOption`), every option described,
+  `lib.mkOption` with `defaultText` or `lib.mkPackageOption`, every option described,
   `config = lib.mkIf cfg.enable { ... }`. Language servers use
   `lsp.enable = lib.mkEnableOption "<X> Language Server" // { default = true; }` and
   `lsp.package`.

@@ -50,7 +50,7 @@ in
 
 - Everything defaults off. The base config is `enable = true` and nothing more, and it contains only packages that
   are in plain nixpkgs. Put every other package behind its own `enable` option.
-- Package options use `lib.mkOption` with `defaultText`, never `mkPackageOption`. Every option has a description.
+- Package options use `lib.mkOption` with `defaultText`, or `lib.mkPackageOption`. Every option has a description.
 - Set only non-secret environment variables. Tokens and credentials are out of scope: document the variable and let
   the user supply it.
 - Add a short comment above the module for a non-obvious constraint, such as a version that must match another
