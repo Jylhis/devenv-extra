@@ -36,6 +36,6 @@ in
         cfg.package)
       pkgs.eask-cli
     ]
-      ++ lib.optional cfg.lsp.enable cfg.lsp.package;
+    ++ lib.optional cfg.lsp.enable cfg.lsp.package;
   };
 }
