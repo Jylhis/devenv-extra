@@ -39,7 +39,9 @@ jobs:
           name: jylhis-extra
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - run: nix fmt -- --ci
-      - run: nix flake check -L
+      # Import from derivation is off: a module that reads a derivation's
+      # output while evaluating fails here, before it goes upstream.
+      - run: nix flake check -L --option allow-import-from-derivation false
 
   discover:
     runs-on: ubuntu-latest
