@@ -22,7 +22,6 @@ let
     accountId = "acct";
     workers.workerd.enable = true;
     workers.rust.enable = true;
-    scaffold.enable = true;
     tunnel.enable = true;
     tunnel.quick.enable = true;
     api.enable = true;
@@ -37,7 +36,7 @@ assert lib.length base.packages == 1;
 assert base.env == { WRANGLER_SEND_METRICS = "false"; };
 assert full.processes ? cloudflare-tunnel;
 assert lib.hasInfix "--url http://127.0.0.1:8787" full.processes.cloudflare-tunnel.exec;
-assert lib.length full.packages == 9;
+assert lib.length full.packages == 8;
 assert full.env.CLOUDFLARE_ACCOUNT_ID == "acct";
 assert !off.claude.code.enable;
 assert full.claude.code.enable;

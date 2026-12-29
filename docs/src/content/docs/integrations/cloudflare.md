@@ -5,7 +5,7 @@ title: Cloudflare
 Cloudflare tooling for the dev shell: wrangler plus opt-in extras. Everything defaults
 off. Secrets such as `CLOUDFLARE_API_TOKEN` are out of scope; only non-secret env is set.
 
-Some packages (workerd, create-cloudflare, cf-vault, and others) come from
+Some packages (workerd, cf-vault, and others) come from
 [nixpkgs-extra](https://github.com/Jylhis/nixpkgs-extra). Declare that input with its
 `default` and `overrides` overlays (cf-vault needs `overrides`).
 
@@ -40,7 +40,6 @@ hostname, use the [cloudflared service](../../services/cloudflared/).
 | `cloudflare.telemetry.enable` | `false` | When off, sets `WRANGLER_SEND_METRICS=false`. |
 | `cloudflare.workers.workerd.enable` | `false` | Standalone workerd runtime. |
 | `cloudflare.workers.rust.enable` | `false` | worker-build for Rust Workers. |
-| `cloudflare.scaffold.enable` | `false` | create-cloudflare (C3) scaffolder. |
 | `cloudflare.tunnel.enable` | `false` | The cloudflared CLI. |
 | `cloudflare.tunnel.quick.enable` | `false` | Process running a credential-free quick tunnel. |
 | `cloudflare.tunnel.quick.port` | `8787` | Local port exposed on a trycloudflare.com URL. |
