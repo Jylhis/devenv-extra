@@ -28,8 +28,6 @@ in
 
     workers.rust.enable = lib.mkEnableOption "worker-build for Rust Workers";
 
-    scaffold.enable = lib.mkEnableOption "create-cloudflare (C3) project scaffolder";
-
     tunnel.enable = lib.mkEnableOption "the cloudflared tunnel CLI";
 
     tunnel.quick = {
@@ -56,7 +54,6 @@ in
     packages = [ cfg.wrangler.package ]
       ++ lib.optional cfg.workers.workerd.enable pkgs.workerd
       ++ lib.optional cfg.workers.rust.enable pkgs.worker-build
-      ++ lib.optional cfg.scaffold.enable pkgs.create-cloudflare
       ++ lib.optional cfg.tunnel.enable pkgs.cloudflared
       ++ lib.optional cfg.api.enable pkgs.flarectl
       ++ lib.optional cfg.api.cf-vault.enable pkgs.cf-vault
